@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Página privada</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-content:center;padding:24px;text-align:center;font:18px/1.5 -apple-system,system-ui,sans-serif;background:#0b4f57;color:#fff}</style></head>
+<body><p id="m">Abriendo…</p>
+<script>
+addEventListener('hashchange',()=>location.reload());
+(async()=>{const m=document.getElementById('m');let k=location.hash.slice(1);
+if(!/^[\w-]{22}$/.test(k)){m.textContent='Esta página es privada. Pide el enlace completo a quien te lo compartió.';return}
+let d;try{const r=await fetch('datos.bin',{cache:'no-cache'});if(!r.ok)throw 0;d=await r.arrayBuffer()}catch(e){m.textContent='No se pudo cargar. Revisa tu conexión y vuelve a intentarlo.';return}
+try{const b=Uint8Array.from(atob(k.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)),K=await crypto.subtle.importKey('raw',b,'AES-GCM',false,['decrypt']),
+t=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(0,12)},K,d.slice(12)));document.open();document.write(t);document.close()}
+catch(e){m.textContent='Este enlace ya no es válido. Pide uno nuevo a quien te lo compartió.'}})();
+</script></body></html>
